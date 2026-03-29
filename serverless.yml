@@ -1,0 +1,37 @@
+service: datadog-lambda-poc
+frameworkVersion: "4"
+
+plugins:
+  - serverless-plugin-datadog
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  environment:
+    DD_ENV: dev
+    DD_SERVICE: datadog-lambda-poc
+    DD_VERSION: "0.1.0"
+    DD_SITE: us5.datadoghq.com
+    DD_LOGS_INJECTION: "true"
+    LOG_LEVEL: info
+
+functions:
+  hello:
+    handler: handler.hello
+    memorySize: 256
+    timeout: 10
+    events:
+      - httpApi:
+          path: /hello
+          method: get
+    logRetentionInDays: 1
+
+custom:
+  datadog:
+    addLayers: true
+    addExtension: true
+    flushMetricsToLogs: true
+    apm:
+      enabled: true
+    site: us5.datadoghq.com

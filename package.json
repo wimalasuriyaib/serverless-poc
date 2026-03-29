@@ -1,0 +1,17 @@
+{
+  "name": "datadog-lambda-poc",
+  "version": "0.1.0",
+  "description": "Serverless AWS Lambda POC with Datadog APM and logs",
+  "main": "handler.js",
+  "scripts": {
+    "deploy": "sls deploy",
+    "invoke": "sls invoke -f hello --log",
+    "remove": "sls remove"
+  },
+  "dependencies": {
+    "datadog-lambda-js": "^5.60.0"
+  },
+  "devDependencies": {
+    "serverless-plugin-datadog": "^5.124.0"
+  }
+}

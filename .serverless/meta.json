@@ -1,0 +1,129 @@
+{
+  "C:\\Users\\DELL\\Documents\\PoC\\my-serverless-poc\\serverless.yml": {
+    "versionFramework": "4.33.0",
+    "servicePath": "C:\\Users\\DELL\\Documents\\PoC\\my-serverless-poc\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "datadog-lambda-poc",
+      "frameworkVersion": "4",
+      "plugins": [
+        "serverless-plugin-datadog"
+      ],
+      "provider": {
+        "name": "aws",
+        "runtime": "nodejs20.x",
+        "region": "us-east-1",
+        "environment": {
+          "DD_ENV": "dev",
+          "DD_SERVICE": "datadog-lambda-poc",
+          "DD_VERSION": "0.1.0",
+          "DD_SITE": "us5.datadoghq.com",
+          "DD_LOGS_INJECTION": "true",
+          "LOG_LEVEL": "info"
+        },
+        "stage": "dev",
+        "versionFunctions": true
+      },
+      "functions": {
+        "hello": {
+          "handler": "handler.hello",
+          "memorySize": 256,
+          "timeout": 10,
+          "events": [
+            {
+              "httpApi": {
+                "path": "/hello",
+                "method": "get"
+              }
+            }
+          ],
+          "logRetentionInDays": 1,
+          "name": "datadog-lambda-poc-dev-hello"
+        }
+      },
+      "custom": {
+        "datadog": {
+          "addLayers": true,
+          "addExtension": true,
+          "flushMetricsToLogs": true,
+          "apm": {
+            "enabled": true
+          },
+          "site": "us5.datadoghq.com"
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "nodejs20.x",
+      "region": "us-east-1",
+      "environment": {
+        "DD_ENV": "dev",
+        "DD_SERVICE": "datadog-lambda-poc",
+        "DD_VERSION": "0.1.0",
+        "DD_SITE": "us5.datadoghq.com",
+        "DD_LOGS_INJECTION": "true",
+        "LOG_LEVEL": "info"
+      },
+      "stage": "dev",
+      "versionFunctions": true
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: datadog-lambda-poc\r\nframeworkVersion: \"4\"\r\n\r\nplugins:\r\n  - serverless-plugin-datadog\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: nodejs20.x\r\n  region: us-east-1\r\n  environment:\r\n    DD_ENV: dev\r\n    DD_SERVICE: datadog-lambda-poc\r\n    DD_VERSION: \"0.1.0\"\r\n    DD_SITE: us5.datadoghq.com\r\n    DD_LOGS_INJECTION: \"true\"\r\n    LOG_LEVEL: info\r\n\r\nfunctions:\r\n  hello:\r\n    handler: handler.hello\r\n    memorySize: 256\r\n    timeout: 10\r\n    events:\r\n      - httpApi:\r\n          path: /hello\r\n          method: get\r\n    logRetentionInDays: 1\r\n\r\ncustom:\r\n  datadog:\r\n    addLayers: true\r\n    addExtension: true\r\n    flushMetricsToLogs: true\r\n    apm:\r\n      enabled: true\r\n    site: us5.datadoghq.com\r\n",
+    "command": [
+      "invoke"
+    ],
+    "options": {
+      "log": true,
+      "function": "hello"
+    },
+    "orgId": "c8f70050-bcde-438d-9e29-ff442cd59687",
+    "orgName": "indika",
+    "userId": null,
+    "serviceProviderAwsAccountId": "606464713227",
+    "serviceProviderAwsCfStackName": "datadog-lambda-poc-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:us-east-1:606464713227:stack/datadog-lambda-poc-dev/92eccb90-2b56-11f1-8898-0affd102e2bf",
+    "serviceProviderAwsCfStackCreated": "2026-03-29T10:03:45.854Z",
+    "serviceProviderAwsCfStackUpdated": "2026-03-29T11:06:28.917Z",
+    "serviceProviderAwsCfStackStatus": "UPDATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "DatadogMonitorhello",
+        "OutputValue": "https://app.us5.datadoghq.com/functions?cloud=aws&entity_view=lambda_functions&selection=aws-lambda-functions%2Bdatadog-lambda-poc-dev-hello%2Bus-east-1%2B606464713227",
+        "Description": "See hello in Datadog",
+        "ExportName": "sls-datadog-lambda-poc-dev-DatadogMonitorhello"
+      },
+      {
+        "OutputKey": "HelloLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:us-east-1:606464713227:function:datadog-lambda-poc-dev-hello:6",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-datadog-lambda-poc-dev-HelloLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "HttpApiId",
+        "OutputValue": "v6av86vb31",
+        "Description": "Id of the HTTP API",
+        "ExportName": "sls-datadog-lambda-poc-dev-HttpApiId"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-us-east-1-3ce1c1c5-1a7c",
+        "ExportName": "sls-datadog-lambda-poc-dev-ServerlessDeploymentBucketName"
+      },
+      {
+        "OutputKey": "HttpApiUrl",
+        "OutputValue": "https://v6av86vb31.execute-api.us-east-1.amazonaws.com",
+        "Description": "URL of the HTTP API",
+        "ExportName": "sls-datadog-lambda-poc-dev-HttpApiUrl"
+      }
+    ]
+  }
+}
